@@ -3,16 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PromptWars x Syntax Squad</title>
+  <title>The Agent Trio — AI Event Planner | PromptWars x Syntax Squad</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main>
-    <h1>PromptWars x Syntax Squad</h1>
-    <p class="tag">A solo build for the PromptWars hackathon, 9 December 2026.</p>
-    <p>The project goes here. The problem statement drops at kickoff, and this page will grow into the final build.</p>
-    <button id="helloBtn" type="button">Say hello</button>
-    <p id="helloMsg"></p>
+    <h1>The Agent Trio</h1>
+    <p class="tag">An AI Event Planner built for PromptWars x Syntax Squad, 9 December 2026.</p>
+    <p>Three AI agents plan your event together. <strong>Mastermind</strong> breaks the job into steps and assigns them. <strong>Workhorse</strong> does each step. <strong>Devil's Advocate</strong> checks the plan for mistakes and sends it back to be fixed. You get a schedule, a budget split and a checklist that are practical, checked and ready to use.</p>
+
+    <section class="card" id="formCard">
+      <h2>Plan your event</h2>
+      <p class="hint">Try one of these, or fill in your own details.</p>
+      <div class="samples">
+        <button type="button" class="sampleBtn" data-sample="fest">College Fest — 200 guests, Rs 50,000</button>
+        <button type="button" class="sampleBtn" data-sample="birthday">Birthday — 30 guests, Rs 10,000</button>
+        <button type="button" class="sampleBtn" data-sample="workshop">Workshop — 40 guests, Rs 20,000</button>
+      </div>
+      <form id="planForm">
+        <label for="eventType">Event type</label>
+        <select id="eventType">
+          <option value="fest">College Fest</option>
+          <option value="workshop">Workshop</option>
+          <option value="birthday">Birthday Party</option>
+          <option value="conference">Conference</option>
+          <option value="wedding">Wedding</option>
+          <option value="other">Other</option>
+        </select>
+
+        <div id="customTypeWrap" class="hidden">
+          <label for="customType">Your event type</label>
+          <input type="text" id="customType" placeholder="e.g. Farewell party" maxlength="60">
+        </div>
+
+        <label for="eventDate">Event date</label>
+        <input type="date" id="eventDate">
+
+        <label for="budget">Budget (Rs)</label>
+        <input type="number" id="budget" min="1" step="1" placeholder="e.g. 50000">
+
+        <label for="guests">Number of guests</label>
+        <input type="number" id="guests" min="1" step="1" placeholder="e.g. 200">
+
+        <p id="formError" class="error hidden" role="alert"></p>
+        <button type="submit" id="generateBtn">Generate my plan</button>
+      </form>
+    </section>
+
+    <section class="card hidden" id="pipelineCard">
+      <h2>The agents at work</h2>
+      <ol id="pipelineLog" class="log"></ol>
+    </section>
+
+    <section class="hidden" id="outputCard">
+      <div class="planHead">
+        <h2 id="planTitle">Your event plan</h2>
+        <p id="planMeta"></p>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="copyBtn">Copy plan</button>
+        <button type="button" id="printBtn">Print</button>
+        <button type="button" id="startOverBtn" class="secondary">Start over</button>
+      </div>
+      <p id="copyMsg" class="hint hidden">Plan copied. Paste it anywhere.</p>
+
+      <section class="card">
+        <h3>Devil's Advocate check</h3>
+        <p class="hint">Every plan is checked, sent back, fixed and checked again before you see it.</p>
+        <div id="riskList"></div>
+      </section>
+
+      <section class="card">
+        <h3>Schedule</h3>
+        <h4>Day of the event</h4>
+        <table id="daySchedule">
+          <thead><tr><th>Time</th><th>What happens</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <h4>Prep timeline</h4>
+        <table id="prepTimeline">
+          <thead><tr><th>When</th><th>What to do</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h3>Budget split</h3>
+        <p id="budgetSummary"></p>
+        <div id="budgetBars"></div>
+        <table id="budgetTable">
+          <thead><tr><th>Category</th><th>Share</th><th>Amount</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><th>Total</th><th>100%</th><th id="budgetTotal"></th></tr></tfoot>
+        </table>
+      </section>
+
+      <section class="card">
+        <h3>Checklist</h3>
+        <p id="checklistProgress"></p>
+        <div id="checklistGroups"></div>
+      </section>
+    </section>
   </main>
   <footer>
     <p>Built by Vajrang Miriyala. <span id="year"></span></p>
